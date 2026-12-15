@@ -1,0 +1,40 @@
+name: Word Report Visual Audit
+on:
+  push:
+    branches:
+      - main
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout uploaded report
+        uses: actions/checkout@v4
+        with:
+          ref: Clinic/2nd
+      - name: Extract embedded report images
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import shutil
+          src = Path("WORD_REPORTT.docx")
+          if not src.exists():
+              raise SystemExit("WORD_REPORTT.docx missing from Clinic/2nd")
+          out = Path("report_assets")
+          out.mkdir(exist_ok=True)
+          with ZipFile(src) as z:
+              for name in z.namelist():
+                  if name.startswith("word/media/") and not name.endswith("/"):
+                      target = out / Path(name).name
+                      target.write_bytes(z.read(name))
+                      print(f"{target}: {target.stat().st_size} bytes")
+          shutil.make_archive("word-report-assets", "zip", out)
+          PY
+      - name: Upload visual assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: word-report-embedded-images
+          path: word-report-assets.zip
+          if-no-files-found: error
