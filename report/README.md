@@ -1,14 +1,15 @@
 # Word Report
 
-Current revised draft: [WORD_REPORTT.docx](WORD_REPORTT.docx)
+The revised report was prepared in the current ChatGPT work session:
 
-The member's revised file is preserved as uploaded. It now reflects the six-page website, adds Excel and Access descriptions, and clearly distinguishes observed screenshots from tests not yet verified.
+- `CTU_Naga_Medical_Clinic_Report_Final.docx` — revised Word document.
+- `CTU_Naga_Medical_Clinic_Report_Final.pdf` — rendered PDF used for layout inspection.
 
-Remaining report improvements:
-- Replace the outdated planning diagrams with a current six-page website diagram.
-- Add screenshots for Home, System, Excel dashboard, and Access objects.
-- Update the Excel description with the verified corrected workbook details.
-- Confirm approved sample clinic identity and contact details.
-- Recheck pagination and visual layout after final edits.
+The revision updates the website description to the six-page implementation, replaces the outdated website-structure diagram, adds Excel and Access documentation, distinguishes verified checks from pending tests, and includes the required security and emerging-technology sections.
 
-This is a revised draft, not yet the final report.
+## Remaining before final submission
+
+- The screenshots still show the earlier Care Clinic prototype and must be replaced after the website is updated to CTU Naga Medical Clinic branding.
+- Confirm clinic contact details, hours, address, and services before treating them as official.
+- The Access report requirement and runtime verification remain outstanding.
+- The final binary DOCX has not yet been uploaded to this repository.
